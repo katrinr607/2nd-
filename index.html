@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17172b">
+<title>2 years and some change ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--bg:#17172b;--panel:#252642;--pink:#f3a6b7;--cream:#fff1d8;--yellow:#f6d58b;--mint:#a9d8c5;--blue:#9eaddb;--pixel:'Press Start 2P',monospace;--vt:'VT323',monospace}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#333253 0,#17172b 60%);color:var(--cream);font-family:var(--vt);font-size:24px}
+button{font-family:var(--pixel);cursor:pointer}button:focus-visible{outline:3px solid var(--yellow);outline-offset:5px}
+.shell{min-height:100svh;display:grid;place-items:center;padding:20px}
+.game{width:min(850px,100%);background:var(--panel);border:4px solid #e7a2b3;box-shadow:0 0 0 5px #4d496c,8px 10px 0 #0b0b18;padding:clamp(14px,3vw,28px)}
+.top,.bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;font:8px var(--pixel);letter-spacing:.03em}
+.top{padding-bottom:15px;border-bottom:2px dashed #686887;color:var(--mint)}.top strong{color:var(--pink);font-weight:400}
+.bottom{padding-top:14px;border-top:2px dashed #686887;color:#a8abc8}.bottom span:last-child{color:var(--pink)}
+.page{display:none;min-height:490px;padding:26px 3px 20px;align-items:center;justify-content:center;flex-direction:column;text-align:center}.page.active{display:flex}
+.kicker{font:9px/1.9 var(--pixel);color:var(--yellow);letter-spacing:.04em}
+h1{font:clamp(16px,3.4vw,24px)/1.8 var(--pixel);color:var(--pink);text-shadow:3px 3px #75485f;margin:20px 0 13px}
+.subtitle{max-width:560px;margin:0 auto 18px;color:#d9d9e9;line-height:1.35;font-size:25px}
+.scene{width:min(490px,100%);height:150px;margin:14px auto 20px;position:relative;border:3px solid #74789d;background:linear-gradient(#343858 0 70%,#292c49 70%);overflow:hidden}
+.scene .window{position:absolute;left:39%;top:20px;width:22%;height:82px;background:#f1b7bd;border:8px solid #a96983;box-shadow:inset 0 0 0 4px #ffe0c8}
+.scene .window:before{content:"";position:absolute;left:48%;top:0;bottom:0;width:5px;background:#a96983}.scene .window:after{content:"";position:absolute;left:0;right:0;top:48%;height:5px;background:#a96983}
+.floor{position:absolute;bottom:0;height:32px;left:0;right:0;background:repeating-linear-gradient(90deg,#9a6876 0 28px,#b77e83 28px 56px)}
+.spark{position:absolute;color:var(--yellow)}.a{top:14px;left:14%}.b{right:14%;top:30px}.c{left:27%;top:65px}
+.panel{width:min(610px,100%);text-align:left;position:relative;padding:clamp(17px,4vw,26px);border:3px solid var(--yellow);background:#191b34;box-shadow:5px 5px 0 #111222}
+.panel:before{content:"A MESSAGE FOR YOU";position:absolute;top:-11px;left:13px;padding:0 8px;background:var(--panel);color:var(--yellow);font:8px var(--pixel)}
+.message{font-size:clamp(22px,4vw,28px);line-height:1.35}.message p{margin:0 0 13px}.pink{color:var(--pink)}
+.question{font:clamp(10px,2.3vw,14px)/1.9 var(--pixel);color:var(--yellow);margin:19px 0 8px}
+.actions{display:flex;justify-content:center;margin-top:20px}
+.btn{border:0;background:var(--pink);color:#30243a;padding:15px 18px;font-size:9px;line-height:1.5;box-shadow:4px 4px 0 #8b536d}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #8b536d}
+.response{min-height:25px;text-align:center;color:var(--mint);font-size:22px;margin-top:15px}
+.tiny{font-size:18px;color:#aeb2d0;margin-top:17px}
+#recording{padding-top:25px}
+.radio-intro{max-width:570px;color:#d9d9e9;line-height:1.3;margin:0 auto 5px}
+.radio-wrap{width:min(440px,100%);margin:12px auto 8px;position:relative;padding:12px 10px 8px}
+.radio-svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(8px 10px 0 #101122)}
+.radio-body{fill:#f3a6b7;stroke:#fff0d9;stroke-width:5;shape-rendering:crispEdges}
+.radio-shadow{fill:#a75f7c}.radio-dark{fill:#343b60;stroke:#75465f;stroke-width:5;shape-rendering:crispEdges}
+.radio-light{fill:#f6d9c0}.radio-pixel{shape-rendering:crispEdges}
+.radio-label{font:10px var(--pixel);fill:#fff1d8}
+.radio-screen-text{font:10px var(--pixel);fill:#29344b}
+.radio-button{fill:#f6d58b;stroke:#8c526c;stroke-width:6;cursor:pointer}
+.radio-button:active{fill:#ffe8ac}
+.radio-sound{stroke:#9aa8d0;stroke-width:4;fill:none;stroke-linecap:square}
+.audio{width:min(390px,100%);margin:12px auto 0;accent-color:var(--pink)}
+.playbtn{display:block;margin:0 auto;border:0;background:var(--yellow);color:#46334b;width:65px;height:65px;border-radius:50%;font:20px var(--pixel);box-shadow:5px 5px 0 #8b536d}
+.playbtn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #8b536d}
+.hint{font-size:21px;line-height:1.35;color:#c5c9df;margin:15px auto 4px}
+.status{font:8px/1.8 var(--pixel);color:var(--mint);min-height:18px;margin-top:10px}
+
+/* Nokia-inspired message UI, kept within the same pixel palette */
+.phone-screen{width:min(390px,100%);margin:25px auto 8px;padding:0;background:#20243a;border:5px solid #8b7890;box-shadow:0 0 0 4px #111222,7px 8px 0 #0b0b18;color:var(--cream);text-align:center}
+.phone-status{display:flex;justify-content:space-between;padding:10px 12px;background:#343858;border-bottom:3px solid #111222;color:var(--mint);font:8px var(--pixel);letter-spacing:.02em}
+.phone-content{min-height:270px;padding:18px 15px 15px;background:#b4c6a4;color:#26352f;display:flex;align-items:center;justify-content:center;flex-direction:column;border-bottom:3px solid #111222}
+.envelope-wrap{position:relative;width:130px;height:110px;display:grid;place-items:center;cursor:pointer;margin:2px auto 13px;image-rendering:pixelated}
+.envelope-pixel{width:112px;height:88px;filter:drop-shadow(4px 5px 0 #71816c);shape-rendering:crispEdges}
+.new-tag{position:absolute;right:-2px;top:0;background:#f6d58b;color:#392f43;border:2px solid #392f43;padding:5px 6px;font:7px var(--pixel)}
+.inbox-title{font:9px/1.9 var(--pixel);max-width:280px;color:#26352f;margin:3px auto 7px}
+.inbox-from{font:7px/1.8 var(--pixel);color:#4d6558;margin-bottom:16px}
+.open-btn{font-size:8px;padding:12px 13px;background:#f3a6b7;color:#30243a;box-shadow:3px 3px 0 #8b536d}
+.phone-softkeys{display:flex;justify-content:space-between;padding:9px 13px;background:#343858;color:var(--yellow);font:7px var(--pixel)}
+.message-view{align-items:stretch;text-align:left;justify-content:flex-start;padding:22px 19px 18px;min-height:270px}
+.message-meta{font:7px var(--pixel);color:#58715e;border-bottom:2px dotted #71816c;padding-bottom:12px;margin-bottom:18px}
+.sms-text{font-size:25px;line-height:1.25;color:#26352f}
+.sms-question{font:10px/1.9 var(--pixel);color:#8a4d68;margin-top:19px}
+.message-view .actions{margin-top:22px}
+.message-view .btn{font-size:8px;padding:13px 20px}
+.sms-foot{font:7px var(--pixel);color:#58715e;text-align:right;margin-top:18px}
+[hidden]{display:none!important}
+
+@media(max-width:520px){.game{box-shadow:0 0 0 4px #4d496c,5px 6px 0 #0b0b18}.page{min-height:520px}.top,.bottom{font-size:7px}.radio-wrap{padding-top:8px}}
+</style>
+</head>
+<body><main class="shell"><div class="game">
+<header class="top"><strong>♡ PLAYER TWO</strong><span>OUR LITTLE SAVE FILE // 02</span></header>
+<section class="page active" id="questionPage">
+  <div class="kicker">✦ INCOMING MESSAGE ✦</div>
+  <div class="phone-screen" id="phoneScreen">
+    <div class="phone-status"><span>MESSAGE</span><span>♡ 02:02</span></div>
+    <div class="phone-content" id="inboxView">
+      <div class="envelope-wrap" id="openMessage" role="button" tabindex="0" aria-label="Open your new message">
+        <svg class="envelope-pixel" viewBox="0 0 112 88" role="img" aria-label="Pixel-art envelope">
+          <g shape-rendering="crispEdges">
+            <rect x="12" y="10" width="88" height="68" fill="#17172b"/>
+            <rect x="16" y="14" width="80" height="60" fill="#f3a6b7"/>
+            <rect x="20" y="18" width="72" height="52" fill="#fff1d8"/>
+            <path d="M20 22H24V18H28V22H32V26H36V30H40V34H44V38H48V42H52V46H60V42H64V38H68V34H72V30H76V26H80V22H84V18H88V22H92V62H20Z" fill="#d98ba4"/>
+            <path d="M20 62H24V58H28V54H32V50H36V46H40V42H44V38H48V34H52V30H60V34H64V38H68V42H72V46H76V50H80V54H84V58H88V62H92V66H20Z" fill="#f3a6b7"/>
+            <rect x="16" y="14" width="8" height="8" fill="#fff1d8"/>
+            <rect x="88" y="14" width="8" height="8" fill="#fff1d8"/>
+            <rect x="16" y="66" width="8" height="8" fill="#a75f7c"/>
+            <rect x="88" y="66" width="8" height="8" fill="#a75f7c"/>
+            <rect x="48" y="40" width="16" height="12" fill="#f6d58b"/>
+            <rect x="52" y="36" width="8" height="4" fill="#f6d58b"/>
+            <rect x="52" y="52" width="8" height="4" fill="#f6d58b"/>
+          </g>
+        </svg>
+        <span class="new-tag">1 NEW</span>
+      </div>
+      <div class="inbox-title">YOU HAVE 1 NEW MESSAGE</div>
+      <div class="inbox-from">FROM: SOMEONE WHO CHOOSES YOU ♡</div>
+      <button class="btn open-btn" id="openMessageBtn">OPEN MESSAGE ▸</button>
+    </div>
+    <div class="phone-content message-view" id="messageView" hidden>
+      <div class="message-meta">INBOX / 01</div>
+      <div class="sms-text">If I were given a thousand chances, I'd still ask you a thousand times:</div>
+      <div class="sms-question">Will you be my girlfriend again?</div>
+      <div class="actions"><button class="btn" id="yesBtn">YES ♡</button></div>
+      <div class="sms-foot">REPLY: YES</div>
+    </div>
+    <div class="phone-softkeys"><span>SELECT</span><span>BACK</span></div>
+  </div>
+  <div class="tiny" id="phoneHint">tap the envelope to read your message.</div>
+</section>
+<section class="page" id="recordingPage">
+<div class="kicker">✦ A MESSAGE FROM ME TO YOU ✦</div>
+<h1>YOU HAVE ONE VOICE MESSAGE</h1>
+<p class="radio-intro">I wanted you to hear this in my own voice. Press the button whenever you're ready. You can come back and listen again.</p>
+<div class="radio-wrap">
+<svg class="radio-svg" viewBox="0 0 360 390" role="img" aria-label="Pixel-art pink walkie-talkie">
+  <defs>
+    <pattern id="speakerGrid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="5" height="5" x="3" y="3" fill="#f6c9ca"/>
+    </pattern>
+  </defs>
+  <!-- antenna: stepped, two-tone metal -->
+  <g class="radio-pixel">
+    <rect x="252" y="13" width="12" height="58" fill="#4b405d"/>
+    <rect x="256" y="5" width="12" height="57" fill="#d9e1ee"/>
+    <rect x="260" y="5" width="8" height="48" fill="#fff1d8"/>
+    <rect x="248" y="1" width="24" height="12" fill="#4b405d"/>
+    <rect x="252" y="0" width="16" height="8" fill="#f6d58b"/>
+    <rect x="248" y="61" width="28" height="12" fill="#4b405d"/>
+    <rect x="252" y="57" width="20" height="8" fill="#e8a2b4"/>
+  </g>
+
+  <!-- side push-to-talk key -->
+  <g class="radio-pixel">
+    <rect x="286" y="146" width="28" height="91" fill="#49384f"/>
+    <rect x="290" y="150" width="20" height="79" fill="#f6d58b"/>
+    <rect x="294" y="158" width="12" height="63" fill="#ffe9b8"/>
+    <rect x="286" y="166" width="8" height="47" fill="#c47791"/>
+  </g>
+
+  <!-- body shadow and outline, built from pixel steps -->
+  <g class="radio-pixel">
+    <path d="M79 82H263V90H279V106H287V319H279V335H263V351H87V343H71V327H63V106H71V90H79Z" fill="#49364f"/>
+    <path d="M79 74H255V82H271V98H279V311H271V327H255V343H87V335H71V319H63V98H71V82H79Z" fill="#f3a6b7" stroke="#fff0d9" stroke-width="5"/>
+    <rect x="79" y="79" width="176" height="8" fill="#ffd5d0"/>
+    <rect x="71" y="99" width="8" height="216" fill="#d27f9a"/>
+    <rect x="263" y="99" width="8" height="212" fill="#c97994"/>
+    <rect x="87" y="335" width="168" height="8" fill="#b86f8b"/>
+    <rect x="79" y="319" width="8" height="16" fill="#b86f8b"/>
+    <rect x="255" y="319" width="8" height="16" fill="#b86f8b"/>
+  </g>
+
+  <!-- top controls -->
+  <g class="radio-pixel">
+    <rect x="91" y="46" width="48" height="39" fill="#49364f"/>
+    <rect x="95" y="42" width="40" height="35" fill="#f6d58b" stroke="#49364f" stroke-width="5"/>
+    <rect x="103" y="34" width="24" height="8" fill="#fff1d8"/>
+    <rect x="211" y="46" width="48" height="39" fill="#49364f"/>
+    <rect x="215" y="42" width="40" height="35" fill="#f6d58b" stroke="#49364f" stroke-width="5"/>
+    <rect x="223" y="34" width="24" height="8" fill="#fff1d8"/>
+    <rect x="103" y="50" width="24" height="5" fill="#fff1d8"/>
+    <rect x="223" y="50" width="24" height="5" fill="#fff1d8"/>
+  </g>
+
+  <!-- speaker housing -->
+  <g class="radio-pixel">
+    <rect x="91" y="103" width="164" height="105" fill="#49364f"/>
+    <rect x="99" y="111" width="148" height="89" fill="#343b60" stroke="#f6d58b" stroke-width="4"/>
+    <rect x="107" y="119" width="132" height="73" fill="url(#speakerGrid)"/>
+    <rect x="107" y="119" width="132" height="7" fill="#6d7093"/>
+    <rect x="107" y="185" width="132" height="7" fill="#242944"/>
+  </g>
+
+  <!-- tiny signal lights and label -->
+  <g class="radio-pixel">
+    <rect x="105" y="219" width="9" height="9" fill="#a9d8c5"/>
+    <rect x="121" y="219" width="9" height="9" fill="#f6d58b"/>
+    <rect x="137" y="219" width="9" height="9" fill="#e98ea9"/>
+  </g>
+  <text x="180" y="230" text-anchor="middle" class="radio-label">PINK-02</text>
+
+  <!-- LCD panel -->
+  <g class="radio-pixel">
+    <rect x="91" y="244" width="164" height="53" fill="#49364f"/>
+    <rect x="99" y="248" width="148" height="41" fill="#a9d8c5" stroke="#fff1d8" stroke-width="3"/>
+    <rect x="107" y="256" width="8" height="8" fill="#456b67"/>
+    <rect x="119" y="256" width="8" height="8" fill="#456b67"/>
+    <rect x="131" y="256" width="8" height="8" fill="#456b67"/>
+    <rect x="107" y="273" width="132" height="4" fill="#79b6a2"/>
+  </g>
+  <text x="180" y="273" text-anchor="middle" class="radio-screen-text" id="lcdText">CHANNEL: US-02</text>
+
+  <!-- lower speaker / control detail -->
+  <g class="radio-pixel">
+    <rect x="111" y="309" width="108" height="5" fill="#a75f7c"/>
+    <rect x="111" y="321" width="108" height="5" fill="#a75f7c"/>
+    <rect x="111" y="333" width="108" height="5" fill="#a75f7c"/>
+  </g>
+
+  <!-- clickable pixel play control -->
+  <g id="svgPlay" class="radio-pixel" style="cursor:pointer">
+    <rect x="145" y="347" width="70" height="35" fill="#49364f"/>
+    <rect x="149" y="343" width="62" height="35" fill="#f6d58b" stroke="#fff1d8" stroke-width="4"/>
+    <rect x="157" y="351" width="46" height="19" fill="#ffe9b8"/>
+    <path d="M172 350H180V370H172Z" fill="#63445b" id="svgIcon"/>
+    <path d="M184 350H192V370H184Z" fill="#63445b" opacity="0" id="svgIcon2"/>
+  </g>
+  <text x="180" y="389" text-anchor="middle" class="radio-label">TAP TO PLAY</text>
+</svg>
+<button class="playbtn" id="playBtn" aria-label="Play or pause recording">▶</button>
+</div>
+<audio class="audio" id="voice" controls preload="metadata" src="voice-note.mp3"></audio>
+<p class="hint">tap the radio to play or pause.<br>you can replay it whenever you want. ♡</p>
+<div class="status" id="status">WAITING FOR YOUR MESSAGE...</div>
+</section>
+<footer class="bottom"><span>MADE WITH CARE, JUST FOR YOU</span><span>2Y + SOME CHANGE ♡</span></footer>
+</div></main>
+<script>
+const questionPage=document.getElementById('questionPage'),recordingPage=document.getElementById('recordingPage');
+const acceptedKey='twoYearsSomeChange_yes_accepted_v1';
+function showRecording(){questionPage.classList.remove('active');recordingPage.classList.add('active');}
+function showQuestion(){recordingPage.classList.remove('active');questionPage.classList.add('active');}
+function routeOnLoad(){if(localStorage.getItem(acceptedKey)==='yes'||location.hash==='#recording'){showRecording();}}
+const inboxView=document.getElementById('inboxView'),messageView=document.getElementById('messageView');
+function openMessage(){inboxView.hidden=true;messageView.hidden=false;document.getElementById('phoneHint').textContent='one little question. one honest answer. ♡';}
+document.getElementById('openMessage').addEventListener('click',openMessage);
+document.getElementById('openMessage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMessage();}});
+document.getElementById('openMessageBtn').addEventListener('click',openMessage);
+routeOnLoad();
+document.getElementById('yesBtn').addEventListener('click',()=>{
+  localStorage.setItem(acceptedKey,'yes');
+  history.replaceState(null,'',location.pathname+location.search+'#recording');
+  showRecording();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+const audio=document.getElementById('voice'),playBtn=document.getElementById('playBtn'),status=document.getElementById('status'),lcd=document.getElementById('lcdText'),svgIcon=document.getElementById('svgIcon'),svgIcon2=document.getElementById('svgIcon2');
+async function toggleAudio(){if(audio.paused){try{await audio.play();}catch(e){status.textContent='ADD voice-note.mp3 BESIDE index.html';}}else audio.pause();}
+playBtn.addEventListener('click',toggleAudio);
+document.getElementById('svgPlay').addEventListener('click',toggleAudio);
+audio.addEventListener('play',()=>{playBtn.textContent='Ⅱ';svgIcon.setAttribute('d','M172 350H180V370H172Z');svgIcon2.setAttribute('opacity','1');status.textContent='TRANSMITTING... ♡';lcd.textContent='PLAYING MESSAGE';});
+audio.addEventListener('pause',()=>{playBtn.textContent='▶';svgIcon.setAttribute('d','M172 350L172 370L192 360Z');svgIcon2.setAttribute('opacity','0');if(!audio.ended){status.textContent='PAUSED — PRESS TO CONTINUE';lcd.textContent='MESSAGE PAUSED';}});
+audio.addEventListener('ended',()=>{playBtn.textContent='▶';status.textContent='MESSAGE ENDED — PLAY AGAIN?';lcd.textContent='READY TO REPLAY';});
+audio.addEventListener('error',()=>{status.textContent='ADD YOUR voice-note.mp3 FILE';lcd.textContent='NO MESSAGE YET';});
+</script></body></html>
